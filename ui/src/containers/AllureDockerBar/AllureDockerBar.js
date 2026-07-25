@@ -109,6 +109,8 @@ class AllureDockerBar extends Component {
           isSideDrawerOpen={this.state.openSideDrawer}
           handleSideDrawerClose={this.handleSideDrawerClose}
           selectProject={this.props.selectProject}
+          getProjects={this.props.getProjects}
+          setAPIAlert={this.props.setAPIAlert}
         />
 
         <main
