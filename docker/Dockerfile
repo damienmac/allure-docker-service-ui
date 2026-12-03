@@ -22,7 +22,8 @@ LABEL org.label-schema.build-date=${BUILD_DATE} \
     org.label-schema.vcs-url="https://github.com/fescobar/allure-docker-service-ui" \
     authors="Frank Escobar <fescobar.systems@gmail.com>"
 
-RUN apt-get update && \
+RUN sed -i 's|deb.debian.org/debian|archive.debian.org/debian|g; s|security.debian.org/debian-security|archive.debian.org/debian-security|g; /buster-updates/d' /etc/apt/sources.list && \
+    apt-get update && \
     apt install curl -y
 
 ENV ROOT=/app
